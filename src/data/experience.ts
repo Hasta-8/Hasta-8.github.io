@@ -9,6 +9,7 @@ export const experiences: ExperienceEntry[] = [
     period: 'February 2026 – Present',
     bullets: [
       'Developed computer vision pipelines for robotic microscopy and automated tissue localization.',
+      'On CervicalAI (cervical cancer screening from Pap smear images), worked in the team that built the RF-DETR cell detector, helped curate the training data, and contributed to the nucleus-to-cytoplasm (N/C) ratio pipeline.',
       'Worked on image acquisition, fisheye correction, ArUco-based perspective correction, and multi-image stitching.',
       'Developed tissue detection and localization algorithms using image processing, contour detection, and RANSAC-based geometric fitting.',
       'Integrated camera acquisition, Flask APIs, the Autoscope GUI, and Duet motor control to support automated scanning workflows.',

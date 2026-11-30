@@ -914,3 +914,19 @@ team work.
 | Build | `npm run build` | CSS 29.29 kB (6.11 kB gzip), JS 376.75 kB (115.74 kB gzip) |
 | Photo served | `curl` on the preview, port 4173 | 200, image/jpeg |
 | Layout audit, local preview (7 routes x 6 widths: 1920-390) | puppeteer-core + Chrome | 0 problems; one photo on `/` (254 px wide at >= 1024, 80 px at 768, 64 px at 390); "My contribution" on CervicalAI only of the pages checked, not on Garment or Production RAG |
+
+## Follow-up: CervicalAI in the current-role entry (2026-11-30)
+
+The owner noted that the homepage "Current role" card (and the MiMD Lab entry on the Experience page) mentioned
+only the robotic-microscopy work. A second bullet now covers CervicalAI, worded only from the owner-approved
+CervicalAI contributions (`src/data/case-studies/cervicalai.ts`), with no new figures: "On CervicalAI (cervical
+cancer screening from Pap smear images), worked in the team that built the RF-DETR cell detector, helped curate
+the training data, and contributed to the nucleus-to-cytoplasm (N/C) ratio pipeline." (`src/data/experience.ts`).
+The homepage card keeps its three bullets (`ExperiencePreview.tsx`, `slice(0, 3)`): microscopy pipelines, CervicalAI,
+image acquisition and correction; the RANSAC tissue-detection bullet moves to fourth and stays on the Experience page.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Typecheck, lint | `npm run typecheck`, `npx oxlint` | exit 0, exit 0 |
+| Build | `npm run build` | CSS 29.29 kB (6.11 kB gzip), JS 376.98 kB (115.82 kB gzip) |
+| Layout audit, local preview (7 routes x 6 widths) | puppeteer-core + Chrome | 0 problems |
