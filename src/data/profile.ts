@@ -3,6 +3,11 @@ import type { FocusArea, ProfileLink } from '../types'
 export const profile = {
   name: 'Debadri Chatterjee',
   role: 'AI/ML Engineer',
+  // Shown in the homepage hero so visitors can see who they are reading about.
+  photo: {
+    src: '/images/profile/debadri-chatterjee.jpg',
+    alt: 'Portrait of Debadri Chatterjee',
+  },
   headline: 'AI/ML Engineer specializing in Computer Vision and Applied AI',
   intro:
     'I build machine learning systems that work outside the notebook: training deep learning models for computer vision problems, evaluating them against real evidence, and deploying them as practical, monitored software.',

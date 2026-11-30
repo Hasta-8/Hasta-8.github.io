@@ -890,3 +890,27 @@ README "How it works" text. Sources are in `docs/diagrams/*.mmd`; they were rend
 11.4.1 in headless Chrome, `docs/diagrams/render.reference.js`) with the site's colours, so the site gains no
 dependency. Orange boxes are checks. Wide diagrams keep at least 70 % of their natural width and scroll sideways
 inside their frame on phones. Layout audit: 0 problems.
+
+## Follow-up: profile photo and personal-project pages (2026-11-30)
+
+The owner asked for their photo on the homepage, so visitors can see who they are reading about, and for the
+"My contribution" list to be removed from personal projects: they built those end to end, so a separate
+contribution list suggested otherwise. Professional projects keep it, because there it marks the owner's part of
+team work.
+
+- **Photo:** the owner's `GoodPhoto.jpg` (512 x 512, no camera metadata) is published, metadata stripped, as
+  `public/images/profile/debadri-chatterjee.jpg` (`profile.photo` in `src/data/profile.ts`). In the hero
+  (`Hero.tsx`) it replaces the "DC" badge at the top of the side card on wide screens; below the `lg` breakpoint,
+  where that card sits under the buttons, a round photo shows beside the eyebrow instead. Alt text
+  "Portrait of Debadri Chatterjee"; the side-card copy is hidden from screen readers to avoid reading it twice.
+- **Personal projects** (`ProjectDetail.tsx`, `category === 'personal'`): the "My contribution" column is not
+  rendered; Problem statement and Objectives sit side by side. The `contributions` text stays in the case-study
+  data files, so it can be shown again. Professional pages (CervicalAI, Robotic Microscopy) are unchanged.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Typecheck | `npm run typecheck` | exit 0 |
+| Lint | `npx oxlint` | exit 0 |
+| Build | `npm run build` | CSS 29.29 kB (6.11 kB gzip), JS 376.75 kB (115.74 kB gzip) |
+| Photo served | `curl` on the preview, port 4173 | 200, image/jpeg |
+| Layout audit, local preview (7 routes x 6 widths: 1920-390) | puppeteer-core + Chrome | 0 problems; one photo on `/` (254 px wide at >= 1024, 80 px at 768, 64 px at 390); "My contribution" on CervicalAI only of the pages checked, not on Garment or Production RAG |

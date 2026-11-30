@@ -9,7 +9,18 @@ export default function Hero() {
       <Container size="lg" className="relative py-20 sm:py-28">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
           <div>
-            <p className="eyebrow">Applied AI/ML Engineering</p>
+            {/* On small screens the side card sits below the buttons, so the
+                photo also appears here, next to the eyebrow. */}
+            <div className="flex items-center gap-4 lg:block">
+              <img
+                src={profile.photo.src}
+                alt={profile.photo.alt}
+                width={512}
+                height={512}
+                className="size-16 shrink-0 rounded-full border border-line-strong object-cover sm:size-20 lg:hidden"
+              />
+              <p className="eyebrow">Applied AI/ML Engineering</p>
+            </div>
 
             <h1
               id="hero-heading"
@@ -90,17 +101,17 @@ export default function Hero() {
 
           <aside className="lg:sticky lg:top-24 lg:self-start">
             <div className="surface-card p-6">
-              <div className="flex items-center gap-3 border-b border-line pb-5">
-                <span
+              <div className="border-b border-line pb-5">
+                <img
+                  src={profile.photo.src}
+                  alt=""
                   aria-hidden="true"
-                  className="grid size-11 place-items-center rounded-lg bg-ink font-mono text-sm font-semibold text-canvas"
-                >
-                  DC
-                </span>
-                <div>
-                  <p className="text-sm font-medium text-ink">{profile.name}</p>
-                  <p className="text-xs text-ink-muted">{profile.role}</p>
-                </div>
+                  width={512}
+                  height={512}
+                  className="hidden aspect-square w-full rounded-lg border border-line object-cover lg:block"
+                />
+                <p className="text-sm font-medium text-ink lg:mt-5">{profile.name}</p>
+                <p className="text-xs text-ink-muted">{profile.role}</p>
               </div>
 
               <dl className="mt-5 space-y-4">

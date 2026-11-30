@@ -37,6 +37,7 @@ export default function ProjectDetail() {
   }
 
   const caseStudy = project.caseStudy
+  const isPersonal = project.category === 'personal'
   const relatedProjects = getRelatedProjects(project.slug)
   // Sections after Results are numbered from it, so a page without results has no gap.
   const after = project.metrics.length > 0 ? 6 : 5
@@ -59,8 +60,14 @@ export default function ProjectDetail() {
                 <div>
                   <h3 className="text-lg">Problem statement</h3>
                   <p className="mt-4 text-base leading-relaxed text-ink-muted">{caseStudy.problem}</p>
+                </div>
 
-                  <h3 className="mt-10 text-lg">Objectives</h3>
+                {/* Personal projects were built end to end by the owner, so a
+                    separate "My contribution" list would suggest otherwise: they
+                    show the objectives beside the problem instead. Professional
+                    projects keep it, because it marks the owner's part of team work. */}
+                <div className={isPersonal ? '' : 'lg:col-start-1'}>
+                  <h3 className="text-lg">Objectives</h3>
                   <ul className="mt-4 space-y-3">
                     {caseStudy.objectives.map((objective) => (
                       <li key={objective} className="flex gap-3 text-sm leading-relaxed text-ink-muted">
@@ -74,7 +81,8 @@ export default function ProjectDetail() {
                   </ul>
                 </div>
 
-                <div>
+                {isPersonal ? null : (
+                <div className="lg:col-start-2 lg:row-start-1 lg:row-span-2">
                   <h3 className="text-lg">My contribution</h3>
                   <ol className="mt-4 grid gap-px overflow-hidden rounded-xl border border-line bg-line">
                     {caseStudy.contributions.map((contribution, index) => (
@@ -87,6 +95,7 @@ export default function ProjectDetail() {
                     ))}
                   </ol>
                 </div>
+                )}
               </div>
             </Section>
 
