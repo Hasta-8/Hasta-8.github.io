@@ -930,3 +930,16 @@ image acquisition and correction; the RANSAC tissue-detection bullet moves to fo
 | Typecheck, lint | `npm run typecheck`, `npx oxlint` | exit 0, exit 0 |
 | Build | `npm run build` | CSS 29.29 kB (6.11 kB gzip), JS 376.98 kB (115.82 kB gzip) |
 | Layout audit, local preview (7 routes x 6 widths) | puppeteer-core + Chrome | 0 problems |
+
+## Follow-up: resume update (2026-11-30)
+
+`public/resume.pdf` replaced with the owner's rebuilt resume (2 A4 pages, compiled in Overleaf). Its claims match
+the portfolio: CervicalAI worded from the approved contributions with the 87.33% caveat, no unpublished lab
+figures, and personal-project metrics as on their case-study pages. No code changes; the LaTeX source stays out
+of the repository.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Typecheck, lint | `npm run typecheck`, `npm run lint` | exit 0, exit 0 |
+| Build | `npm run build` | CSS 29.29 kB (6.11 kB gzip), JS 376.98 kB (115.82 kB gzip); `dist/resume.pdf` present |
+| Resume served | `curl` on the preview, port 4173 | 200, application/pdf, md5 matches the new file |
