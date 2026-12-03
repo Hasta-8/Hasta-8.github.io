@@ -167,7 +167,7 @@ export const projects: Project[] = [
     links: [
       { label: 'GitHub repository', href: 'https://github.com/Hasta-8/glove-detection-yolov8' },
       { label: 'Live demo', href: 'https://hasta-8.github.io/glove-detection-yolov8/' },
-      { label: 'Walkthrough video (90 s)', href: 'https://youtu.be/nOzdFzO_gJ4' },
+      { label: 'Walkthrough video (2 min)', href: 'https://youtu.be/vSpUojogAPU' },
       { label: 'Trained model (release)', href: 'https://github.com/Hasta-8/glove-detection-yolov8/releases/tag/model-v1' },
     ],
     caseStudy: caseStudies.glove,

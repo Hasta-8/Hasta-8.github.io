@@ -958,3 +958,13 @@ Change (`scripts/route-pages.mjs` only; no app code, no dependency): each route 
 | Workplan untouched | `md5sum AI_ML_Portfolio_Cloudflare_Workplan.pdf` | `253d566663f1bc26d9cc501dd7c71f43` |
 
 Addition (same day): LinkedIn's Post Inspector then showed the right title, description and canonical for `/projects/shelfscan/`, but the shared site card (`og-image.png`, "Debadri Chatterjee") still made it look like the homepage. Project pages now use their card screenshot from `src/data/projects.ts` (`image:`) as `og:image` / `twitter:image`, with the width and height read from the file; the other pages keep `og-image.png`. Checked after `npm run build` + `node scripts/route-pages.mjs`: shelfscan → `why-this-group.jpg` 1400×896, production-rag → `answer-trace.jpg` 1400×972, glove → `demo.jpg` 1400×850, cervicalai → `cover.jpg` 1400×875, `/projects/` → `og-image.png` 1200×630.
+
+## Follow-up: Glove walkthrough video replaced (2026-12-03)
+
+The Glove demo was rebuilt with packing-line frames from its own dataset, and the narrated walkthrough was re-recorded to match (about 2 minutes). The Glove case-study link in `src/data/projects.ts` and the README table now point to the new video, `https://youtu.be/vSpUojogAPU`, labelled "Walkthrough video (2 min)". No other changes.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Typecheck, lint | `npm run typecheck`, `npm run lint` | exit 0, exit 0 |
+| Build + route pages | `npm run build`, `node scripts/route-pages.mjs` | JS 376.98 kB (115.81 kB gzip); `route pages: 12 + 404.html`; new link in the bundle, old one gone |
+| Workplan untouched | `md5sum AI_ML_Portfolio_Cloudflare_Workplan.pdf` | `253d566663f1bc26d9cc501dd7c71f43` |
