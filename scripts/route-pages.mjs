@@ -31,9 +31,14 @@ const pages = {
 
 const source = readFileSync('src/data/projects.ts', 'utf8')
 const entry = /slug: '([^']+)',\s*title: '((?:[^'\\]|\\.)*)',\s*summary:\s*'((?:[^'\\]|\\.)*)'/g
-for (const [, slug, title, summary] of source.matchAll(entry)) {
-  const unescape = (text) => text.replace(/\\(.)/g, '$1')
-  pages[`projects/${slug}`] = { title: `${unescape(title)} · ${SITE}`, description: unescape(summary) }
+const unescape = (text) => text.replace(/\\(.)/g, '$1')
+for (const match of source.matchAll(entry)) {
+  const [, slug, title, summary] = match
+  // The project's card screenshot (already public) is its preview image, so a
+  // shared project link no longer shows the homepage card.
+  const rest = source.slice(match.index + match[0].length)
+  const image = rest.slice(0, rest.search(/slug: '|$/)).match(/image: '([^']+)'/)?.[1]
+  pages[`projects/${slug}`] = { title: `${unescape(title)} · ${SITE}`, description: unescape(summary), image }
 }
 const slugCount = [...source.matchAll(/slug: '([^']+)'/g)].length
 if (Object.keys(pages).length - 5 !== slugCount) {
@@ -45,7 +50,21 @@ const attr = (text) =>
 
 const home = readFileSync('dist/index.html', 'utf8')
 
-function pageHtml(route, { title, description }) {
+/** Width and height of a JPEG or PNG in dist/ (no image library needed). */
+function imageSize(path) {
+  const data = readFileSync(`dist${path}`)
+  if (data.toString('ascii', 1, 4) === 'PNG') return [data.readUInt32BE(16), data.readUInt32BE(20)]
+  for (let i = 2; i < data.length; ) {
+    const marker = data[i + 1]
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) {
+      return [data.readUInt16BE(i + 7), data.readUInt16BE(i + 5)]
+    }
+    i += 2 + data.readUInt16BE(i + 2)
+  }
+  throw new Error(`route pages: no size found in ${path}`)
+}
+
+function pageHtml(route, { title, description, image }) {
   const url = `${ORIGIN}/${route}/` // the address GitHub Pages serves (it redirects /projects to /projects/)
   const swaps = [
     [/<title>[^<]*<\/title>/, `<title>${attr(title)}</title>`],
@@ -55,6 +74,15 @@ function pageHtml(route, { title, description }) {
     [/(<meta property="og:url" content=")[^"]*(")/, `$1${url}$2`],
     [/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`],
   ]
+  if (image) {
+    const [width, height] = imageSize(image)
+    swaps.push(
+      [/(<meta property="og:image" content=")[^"]*(")/, `$1${ORIGIN}${image}$2`],
+      [/(<meta property="og:image:width" content=")[^"]*(")/, `$1${width}$2`],
+      [/(<meta property="og:image:height" content=")[^"]*(")/, `$1${height}$2`],
+      [/(<meta name="twitter:image" content=")[^"]*(")/, `$1${ORIGIN}${image}$2`],
+    )
+  }
   let html = home
   for (const [pattern, replacement] of swaps) {
     if (!pattern.test(html)) throw new Error(`route pages: ${pattern} not found in dist/index.html`)
