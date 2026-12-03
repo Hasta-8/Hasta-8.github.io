@@ -12,7 +12,7 @@
     'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
     monospace;
 
-  /* Light (white, red, gold) is the default theme; [data-theme='dark'] below overrides these. */
+  /* Light palette (white, red, gold). Dark is the default: the block below applies unless [data-theme='light']. */
   /* Neutral surface palette: white with a warm ivory tint */
   --color-canvas: #ffffff;
   --color-surface: #fbf6ef;
@@ -38,8 +38,8 @@
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Dark theme: warm near-black with the same red and gold, white text. */
-:root[data-theme='dark'] {
+/* Dark theme (the default): warm near-black with red and gold, white text. */
+:root:not([data-theme='light']) {
   color-scheme: dark;
   --color-canvas: #140a0a;
   --color-surface: #1c0f0f;
@@ -58,7 +58,7 @@
   --color-on-accent: #ffffff;
 }
 
-:root {
+:root[data-theme='light'] {
   color-scheme: light;
 }
 
@@ -201,7 +201,7 @@
     box-shadow: 0 24px 60px -36px color-mix(in oklab, var(--color-accent) 60%, transparent);
   }
 
-  :root:not([data-theme='dark']) .neural-field {
+  :root[data-theme='light'] .neural-field {
     opacity: 0.6;
   }
 
@@ -272,7 +272,7 @@
     animation-delay: -12s;
   }
 
-  :root:not([data-theme='dark']) .hero-aurora {
+  :root[data-theme='light'] .hero-aurora {
     opacity: 0.4;
   }
 

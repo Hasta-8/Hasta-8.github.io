@@ -5,16 +5,16 @@ export type Theme = 'dark' | 'light'
 const THEME_COLOR: Record<Theme, string> = { dark: '#140a0a', light: '#ffffff' }
 
 function current(): Theme {
-  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'
+  return document.documentElement.dataset.theme === 'light' ? 'light' : 'dark'
 }
 
-/** Light by default; the choice is kept in localStorage (read before paint in index.html). */
+/** Dark by default; the choice is kept in localStorage (read before paint in index.html). */
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>(() => (typeof document === 'undefined' ? 'light' : current()))
+  const [theme, setTheme] = useState<Theme>(() => (typeof document === 'undefined' ? 'dark' : current()))
 
   useEffect(() => {
     const root = document.documentElement
-    if (theme === 'dark') root.dataset.theme = 'dark'
+    if (theme === 'light') root.dataset.theme = 'light'
     else delete root.dataset.theme
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme])
     try {
