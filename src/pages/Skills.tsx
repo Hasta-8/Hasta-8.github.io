@@ -15,7 +15,7 @@ export default function Skills() {
 
         <div className="mt-12 grid gap-6 sm:grid-cols-2">
           {skillGroups.map((group) => (
-            <section key={group.id} className="surface-card p-6 sm:p-7">
+            <section key={group.id} className="surface-card spotlight card-lift p-6 sm:p-7">
               <h2 className="text-lg">{group.title}</h2>
               <p className="mt-2 text-sm text-ink-muted">{group.description}</p>
 

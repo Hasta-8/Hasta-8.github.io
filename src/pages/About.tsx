@@ -323,7 +323,7 @@ export default function About() {
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   to="/contact"
-                  className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
+                  className="btn-primary"
                 >
                   Start a conversation
                   <ArrowRight className="size-4" aria-hidden="true" />

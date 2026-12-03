@@ -2,17 +2,24 @@ import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import type { Project } from '../../types'
 import Chip from '../ui/Chip'
+import CountUp from '../ui/CountUp'
+import Reveal from '../ui/Reveal'
 import ProjectVisual from './ProjectVisual'
 
 interface ProjectCardProps {
   project: Project
+  index?: number // position in its grid, to stagger the entrance
 }
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project, index = 0 }: ProjectCardProps) {
   const metric = project.metrics.find((item) => item.status !== 'pending')
 
   return (
-    <article className="group surface-card flex h-full flex-col overflow-hidden transition-colors hover:border-line-strong">
+    <Reveal delay={(index % 3) * 0.1} className="h-full">
+    <article
+      className="group surface-card spotlight card-lift flex h-full flex-col overflow-hidden"
+     
+    >
       <Link
         to={`/projects/${project.slug}`}
         className="flex h-full flex-col focus-visible:outline-offset-[-2px]"
@@ -34,7 +41,9 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               <span className="block font-mono text-xs tracking-[0.12em] text-ink-muted uppercase">
                 {metric.label}
               </span>
-              <span className="mt-1 block text-lg font-semibold text-ink">{metric.value}</span>
+              <span className="mt-1 block text-lg font-semibold text-ink">
+                <CountUp value={metric.value} />
+              </span>
               {metric.note ? (
                 <span className="mt-1 block text-xs text-ink-muted">{metric.note}</span>
               ) : null}
@@ -49,7 +58,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             ))}
           </ul>
 
-          <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink">
+          <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-ink transition-colors group-hover:text-accent">
             View case study
             <ArrowUpRight
               className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
@@ -59,5 +68,6 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         </div>
       </Link>
     </article>
+    </Reveal>
   )
 }

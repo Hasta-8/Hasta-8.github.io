@@ -36,7 +36,11 @@ export default function ProjectVisual({ project }: ProjectVisualProps) {
           src={project.image}
           alt=""
           loading="lazy"
-          className="size-full object-cover object-top"
+          className="size-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
+        />
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-canvas/35 to-transparent"
         />
       </div>
     )

@@ -56,13 +56,13 @@ export default function Projects() {
                 onClick={() => setActiveFilter(filter.id)}
                 className={`inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'border-ink bg-ink text-canvas'
+                    ? 'border-accent-deep bg-accent-deep text-white shadow-[0_4px_18px_-6px_var(--color-accent-deep)]'
                     : 'border-line bg-surface text-ink-muted hover:border-line-strong hover:text-ink'
                 }`}
               >
                 {filter.label}
                 <span
-                  className={`font-mono text-xs ${isActive ? 'text-canvas' : 'text-ink-muted'}`}
+                  className={`font-mono text-xs ${isActive ? 'text-white/85' : 'text-ink-muted'}`}
                 >
                   {count}
                 </span>
@@ -72,8 +72,8 @@ export default function Projects() {
         </div>
 
         <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {visibleProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+          {visibleProjects.map((project, index) => (
+            <ProjectCard key={project.slug} project={project} index={index} />
           ))}
         </div>
       </div>

@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import Container from './Container'
+import Reveal from './Reveal'
 
 interface SectionProps {
   id: string
@@ -24,7 +25,11 @@ export default function Section({
   return (
     <section id={id} aria-labelledby={headingId} className="scroll-mt-24 py-16 sm:py-24">
       <Container size="xl">
-        <div className="flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-end sm:justify-between">
+        <Reveal className="relative flex flex-col gap-6 border-b border-line pb-8 sm:flex-row sm:items-end sm:justify-between">
+          <span
+            aria-hidden="true"
+            className="absolute -bottom-px left-0 h-px w-24 bg-gradient-to-r from-accent to-transparent"
+          />
           <div>
             <p className="eyebrow">{eyebrow}</p>
             <h2 id={headingId} className="mt-4 max-w-2xl text-3xl sm:text-4xl">
@@ -46,9 +51,11 @@ export default function Section({
               </span>
             </Link>
           ) : null}
-        </div>
+        </Reveal>
 
-        <div className="mt-10">{children}</div>
+        <Reveal className="mt-10" delay={0.1} y={16}>
+          {children}
+        </Reveal>
       </Container>
     </section>
   )

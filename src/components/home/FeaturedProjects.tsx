@@ -12,8 +12,8 @@ export default function FeaturedProjects() {
       action={{ label: 'All projects', to: '/projects' }}
     >
       <div className="grid gap-6 md:grid-cols-2">
-        {featuredProjects.map((project) => (
-          <ProjectCard key={project.slug} project={project} />
+        {featuredProjects.map((project, index) => (
+          <ProjectCard key={project.slug} project={project} index={index} />
         ))}
       </div>
 

@@ -1,17 +1,38 @@
 import { ArrowRight, Download, ExternalLink } from 'lucide-react'
+import { motion, useReducedMotion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { profile, resume, socialLinks } from '../../data/profile'
 import Container from '../ui/Container'
+import NeuralField from './NeuralField'
+
+const ease = [0.22, 1, 0.36, 1] as const
 
 export default function Hero() {
+  const reduce = useReducedMotion()
+  // Each child of the text column rises in turn; the side card follows.
+  const rise = (i: number) =>
+    reduce
+      ? {}
+      : {
+          initial: { opacity: 0, y: 18 },
+          animate: { opacity: 1, y: 0 },
+          transition: { duration: 0.8, delay: 0.1 + i * 0.1, ease },
+        }
+
   return (
     <section aria-labelledby="hero-heading" className="hero-surface relative overflow-hidden border-b border-line">
+      <div aria-hidden="true" className="hero-aurora">
+        <span />
+        <span />
+        <span />
+      </div>
+      <NeuralField />
       <Container size="lg" className="relative py-20 sm:py-28">
         <div className="grid gap-14 lg:grid-cols-[minmax(0,1fr)_19rem] lg:gap-16">
           <div>
             {/* On small screens the side card sits below the buttons, so the
                 photo also appears here, next to the eyebrow. */}
-            <div className="flex items-center gap-4 lg:block">
+            <motion.div {...rise(0)} className="flex items-center gap-4 lg:block">
               <img
                 src={profile.photo.src}
                 alt={profile.photo.alt}
@@ -20,37 +41,31 @@ export default function Hero() {
                 className="size-16 shrink-0 rounded-full border border-line-strong object-cover sm:size-20 lg:hidden"
               />
               <p className="eyebrow">Applied AI/ML Engineering</p>
-            </div>
+            </motion.div>
 
-            <h1
+            <motion.h1
+              {...rise(1)}
               id="hero-heading"
               className="mt-6 max-w-3xl text-4xl leading-[1.05] sm:text-5xl lg:text-6xl"
             >
-              {profile.name}
+              <span className="text-gradient">{profile.name}</span>
               <span className="mt-5 block text-lg font-medium tracking-normal text-balance text-ink-muted sm:text-xl lg:text-2xl">
                 {profile.headline}
               </span>
-            </h1>
+            </motion.h1>
 
-            <p className="mt-8 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+            <motion.p {...rise(2)} className="mt-8 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
               {profile.intro}
-            </p>
+            </motion.p>
 
-            <div className="mt-10 flex flex-wrap items-center gap-3">
-              <Link
-                to="/projects"
-                className="inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
-              >
+            <motion.div {...rise(3)} className="mt-10 flex flex-wrap items-center gap-3">
+              <Link to="/projects" className="btn-primary group">
                 View Projects
-                <ArrowRight className="size-4" aria-hidden="true" />
+                <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
               </Link>
 
               {resume.available ? (
-                <a
-                  href={resume.href}
-                  download
-                  className="inline-flex items-center gap-2 rounded-md border border-line-strong px-5 py-2.5 text-sm font-medium text-ink transition-colors hover:bg-surface"
-                >
+                <a href={resume.href} download className="btn-secondary">
                   Download Resume
                   <Download className="size-4" aria-hidden="true" />
                 </a>
@@ -63,7 +78,7 @@ export default function Hero() {
                   <Download className="size-4" aria-hidden="true" />
                 </span>
               )}
-            </div>
+            </motion.div>
 
             {resume.available ? null : (
               <p className="mt-3 max-w-md text-xs text-ink-subtle">
@@ -73,7 +88,7 @@ export default function Hero() {
               </p>
             )}
 
-            <ul className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
+            <motion.ul {...rise(4)} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-6">
               {socialLinks.map((link) =>
                 link.available && link.href ? (
                   <li key={link.id}>
@@ -96,11 +111,20 @@ export default function Hero() {
                   </li>
                 ),
               )}
-            </ul>
+            </motion.ul>
           </div>
 
-          <aside className="lg:sticky lg:top-24 lg:self-start">
-            <div className="surface-card p-6">
+          <motion.aside
+            className="lg:sticky lg:top-24 lg:self-start"
+            {...(reduce
+              ? {}
+              : {
+                  initial: { opacity: 0, y: 28, scale: 0.98 },
+                  animate: { opacity: 1, y: 0, scale: 1 },
+                  transition: { duration: 0.9, delay: 0.35, ease },
+                })}
+          >
+            <div className="surface-card spotlight card-lift p-6 backdrop-blur-sm">
               <div className="border-b border-line pb-5">
                 <img
                   src={profile.photo.src}
@@ -108,7 +132,7 @@ export default function Hero() {
                   aria-hidden="true"
                   width={512}
                   height={512}
-                  className="hidden aspect-square w-full rounded-lg border border-line object-cover lg:block"
+                  className="hidden aspect-square w-full rounded-lg border border-line object-cover ring-1 ring-accent/30 ring-offset-4 ring-offset-surface-raised lg:block"
                 />
                 <p className="text-sm font-medium text-ink lg:mt-5">{profile.name}</p>
                 <p className="text-xs text-ink-muted">{profile.role}</p>
@@ -125,7 +149,7 @@ export default function Hero() {
                 ))}
               </dl>
             </div>
-          </aside>
+          </motion.aside>
         </div>
       </Container>
     </section>

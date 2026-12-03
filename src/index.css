@@ -12,25 +12,54 @@
     'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
     monospace;
 
-  /* Neutral surface palette */
+  /* Light (white, red, gold) is the default theme; [data-theme='dark'] below overrides these. */
+  /* Neutral surface palette: white with a warm ivory tint */
   --color-canvas: #ffffff;
-  --color-surface: #f7f8fa;
-  --color-surface-raised: #fbfcfd;
-  --color-line: #e3e6ec;
-  --color-line-strong: #cdd3dd;
+  --color-surface: #fbf6ef;
+  --color-surface-raised: #fffdf9;
+  --color-line: #efe3d3;
+  --color-line-strong: #dfc9ad;
 
   /* Text */
-  --color-ink: #0b0f16;
-  --color-ink-muted: #4a5462;
-  --color-ink-subtle: #6b7684;
+  --color-ink: #1c0f0f;
+  --color-ink-muted: #5b4844;
+  --color-ink-subtle: #6e5b55;
 
-  /* Restrained accent */
-  --color-accent: #2f6feb;
-  --color-accent-strong: #1d4ed8;
-  --color-accent-soft: #eef3ff;
+  /* Hot-rod red with gold */
+  --color-accent: #c8102e;
+  --color-accent-strong: #9e0b23;
+  --color-accent-soft: #fdecee;
+  --color-accent-deep: #c8102e;
+  --color-accent-2: #b8860b;
+  --color-accent-3: #e0a526;
+  --color-on-accent: #ffffff;
 
   /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Dark theme: warm near-black with the same red and gold, white text. */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-canvas: #140a0a;
+  --color-surface: #1c0f0f;
+  --color-surface-raised: #211212;
+  --color-line: #3b2220;
+  --color-line-strong: #573431;
+  --color-ink: #fff8f0;
+  --color-ink-muted: #dcc8bc;
+  --color-ink-subtle: #bda69a;
+  --color-accent: #ff4d5e;
+  --color-accent-strong: #ff7a85;
+  --color-accent-soft: #3d1417;
+  --color-accent-deep: #c8102e;
+  --color-accent-2: #f2b833;
+  --color-accent-3: #ffd56b;
+  --color-on-accent: #ffffff;
+}
+
+:root {
+  color-scheme: light;
 }
 
 @layer base {
@@ -84,7 +113,109 @@
   }
 
   .eyebrow {
-    @apply font-mono text-xs tracking-[0.18em] text-ink-subtle uppercase;
+    @apply inline-flex items-center gap-2.5 font-mono text-xs tracking-[0.18em] text-accent uppercase;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 1.5rem;
+    height: 1px;
+    background: linear-gradient(to right, var(--color-accent), transparent);
+  }
+
+  /* Gradient text with a slow shimmer (stops under reduced motion via the base rule). */
+  .text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      var(--color-accent) 0%,
+      var(--color-accent) 30%,
+      var(--color-accent-2) 60%,
+      var(--color-accent) 100%
+    );
+    background-size: 220% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shimmer 9s ease-in-out infinite alternate;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center gap-2 rounded-md px-5 py-2.5 text-sm font-semibold transition-[transform,box-shadow] duration-200;
+    color: #ffffff;
+    background-image: linear-gradient(115deg, var(--color-accent-deep) 0%, #a50d26 70%, #8a0a1f 100%);
+    box-shadow:
+      inset 0 -2px 0 color-mix(in oklab, var(--color-accent-3) 70%, transparent),
+      0 6px 24px -8px color-mix(in oklab, var(--color-accent-deep) 65%, transparent);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow:
+      inset 0 -2px 0 var(--color-accent-3),
+      0 10px 32px -8px color-mix(in oklab, var(--color-accent-deep) 80%, transparent);
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 rounded-md border border-line-strong px-5 py-2.5 text-sm font-medium text-ink transition-colors duration-200 hover:border-accent hover:text-accent;
+  }
+
+  /* A soft light that follows the pointer (--mx / --my set by useSpotlight). */
+  .spotlight {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .spotlight::after {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    content: '';
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      28rem circle at var(--mx, 50%) var(--my, 50%),
+      color-mix(in oklab, var(--color-accent) 12%, transparent),
+      transparent 60%
+    );
+    transition: opacity 0.3s;
+  }
+
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+
+  /* Gradient hairline border (for the one call-to-action card). */
+  .glow-border {
+    border-color: transparent;
+    background:
+      linear-gradient(var(--color-surface-raised), var(--color-surface-raised)) padding-box,
+      linear-gradient(
+          120deg,
+          color-mix(in oklab, var(--color-accent) 70%, transparent),
+          var(--color-line) 40%,
+          var(--color-line) 60%,
+          color-mix(in oklab, var(--color-accent-3) 70%, transparent)
+        )
+        border-box;
+    box-shadow: 0 24px 60px -36px color-mix(in oklab, var(--color-accent) 60%, transparent);
+  }
+
+  :root:not([data-theme='dark']) .neural-field {
+    opacity: 0.6;
+  }
+
+  .card-lift {
+    transition:
+      transform 0.35s var(--ease-out-soft),
+      border-color 0.35s,
+      box-shadow 0.35s;
+  }
+
+  .card-lift:hover {
+    transform: translateY(-4px);
+    border-color: color-mix(in oklab, var(--color-accent) 45%, var(--color-line-strong));
+    box-shadow: 0 18px 48px -24px color-mix(in oklab, var(--color-accent) 55%, transparent);
   }
 
   .surface-card {
@@ -96,6 +227,55 @@
     isolation: isolate;
   }
 
+  /* Drifting colour glows behind the hero (decorative). */
+  .hero-aurora {
+    position: absolute;
+    inset: -20% -10% auto;
+    height: 140%;
+    z-index: -2;
+    pointer-events: none;
+    filter: blur(60px);
+    opacity: 0.55;
+  }
+
+  .hero-aurora span {
+    position: absolute;
+    border-radius: 9999px;
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+
+  .hero-aurora span:nth-child(1) {
+    left: 2%;
+    top: 0;
+    width: 34rem;
+    height: 22rem;
+    background: color-mix(in oklab, var(--color-accent) 40%, transparent);
+  }
+
+  .hero-aurora span:nth-child(2) {
+    right: 4%;
+    top: 10%;
+    width: 28rem;
+    height: 20rem;
+    background: color-mix(in oklab, var(--color-accent-3) 35%, transparent);
+    animation-duration: 28s;
+    animation-delay: -6s;
+  }
+
+  .hero-aurora span:nth-child(3) {
+    left: 35%;
+    top: 35%;
+    width: 26rem;
+    height: 16rem;
+    background: color-mix(in oklab, var(--color-accent-2) 30%, transparent);
+    animation-duration: 25s;
+    animation-delay: -12s;
+  }
+
+  :root:not([data-theme='dark']) .hero-aurora {
+    opacity: 0.4;
+  }
+
   .hero-surface::before {
     position: absolute;
     inset: 0;
@@ -104,11 +284,11 @@
     background-image:
       radial-gradient(
         42rem 24rem at 12% -8%,
-        color-mix(in oklab, var(--color-accent) 9%, transparent),
+        color-mix(in oklab, var(--color-accent) 6%, transparent),
         transparent 70%
       ),
-      linear-gradient(to right, color-mix(in oklab, var(--color-line) 85%, transparent) 1px, transparent 1px),
-      linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 85%, transparent) 1px, transparent 1px);
+      linear-gradient(to right, color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 55%, transparent) 1px, transparent 1px);
     background-size:
       100% 100%,
       4.5rem 4.5rem,
@@ -128,5 +308,26 @@
       linear-gradient(to bottom, color-mix(in oklab, var(--color-line) 70%, transparent) 1px, transparent 1px);
     background-size: 2.25rem 2.25rem;
     background-position: center center;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 0% 50%;
+  }
+  to {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(6%, 8%, 0) scale(1.08);
+  }
+  100% {
+    transform: translate3d(-5%, -4%, 0) scale(0.95);
   }
 }

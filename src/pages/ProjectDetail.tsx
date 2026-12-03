@@ -27,7 +27,7 @@ export default function ProjectDetail() {
           </p>
           <Link
             to="/projects"
-            className="mt-8 inline-flex items-center gap-2 rounded-md bg-ink px-5 py-2.5 text-sm font-medium text-canvas transition-opacity hover:opacity-90"
+            className="btn-primary mt-8"
           >
             Back to all projects
           </Link>
@@ -87,7 +87,7 @@ export default function ProjectDetail() {
                   <ol className="mt-4 grid gap-px overflow-hidden rounded-xl border border-line bg-line">
                     {caseStudy.contributions.map((contribution, index) => (
                       <li key={contribution} className="flex gap-4 bg-surface-raised p-5">
-                        <span className="font-mono text-xs text-ink-subtle">
+                        <span className="font-mono text-xs text-accent">
                           {String(index + 1).padStart(2, '0')}
                         </span>
                         <p className="text-sm leading-relaxed text-ink-muted">{contribution}</p>
@@ -107,8 +107,11 @@ export default function ProjectDetail() {
             >
               <ol className="grid gap-4 sm:grid-cols-2">
                 {caseStudy.approach.map((step, index) => (
-                  <li key={step} className="flex gap-4 border-l-2 border-line pl-5">
-                    <span className="font-mono text-xs text-ink-subtle">
+                  <li
+                    key={step}
+                    className="flex gap-4 border-l-2 border-line pl-5 transition-colors duration-300 hover:border-accent"
+                  >
+                    <span className="font-mono text-xs text-accent">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                     <p className="text-sm leading-relaxed text-ink-muted">{step}</p>
@@ -250,8 +253,8 @@ export default function ProjectDetail() {
           description="Two more case studies from the same body of work."
         >
           <div className="grid gap-6 md:grid-cols-2">
-            {relatedProjects.map((related) => (
-              <ProjectCard key={related.slug} project={related} />
+            {relatedProjects.map((related, index) => (
+              <ProjectCard key={related.slug} project={related} index={index} />
             ))}
           </div>
 

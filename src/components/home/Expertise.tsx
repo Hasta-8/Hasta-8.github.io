@@ -12,7 +12,7 @@ export default function Expertise() {
     >
       <div className="grid gap-6 sm:grid-cols-2">
         {featuredSkillGroups.map((group) => (
-          <article key={group.id} className="surface-card p-6 sm:p-7">
+          <article key={group.id} className="surface-card spotlight card-lift p-6 sm:p-7">
             <h3 className="text-lg">{group.title}</h3>
             <p className="mt-2 text-sm text-ink-muted">{group.description}</p>
 

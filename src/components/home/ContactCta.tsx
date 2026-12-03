@@ -15,7 +15,7 @@ export default function ContactCta() {
       title="Let's discuss an applied AI problem"
       description="I am open to applied AI/ML roles, research collaborations, and projects where computer vision has to survive contact with real hardware."
     >
-      <div className="surface-card grid gap-8 p-8 sm:p-10 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+      <div className="surface-card glow-border spotlight grid gap-8 p-8 sm:p-10 lg:grid-cols-[1.15fr_1fr] lg:items-center">
         <div>
           <h3 className="text-2xl sm:text-3xl">
             Have a detection, classification, or edge inference problem?

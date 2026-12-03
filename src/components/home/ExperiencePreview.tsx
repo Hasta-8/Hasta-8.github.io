@@ -18,7 +18,7 @@ export default function ExperiencePreview() {
       description="A snapshot of where I am working and what the work involves."
       action={{ label: 'View full experience', to: '/experience' }}
     >
-      <article className="surface-card p-6 sm:p-8">
+      <article className="surface-card spotlight card-lift p-6 sm:p-8">
         <div className="flex flex-col gap-3 border-b border-line pb-6 sm:flex-row sm:items-baseline sm:justify-between">
           <div>
             <h3 className="text-xl">{entry.role}</h3>

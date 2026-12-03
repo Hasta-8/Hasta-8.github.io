@@ -16,7 +16,7 @@ export default function EvidenceGrid({ evidence }: EvidenceGridProps) {
         const isApproved = item.status === 'approved' && item.image
 
         return (
-          <li key={item.id} className="surface-card overflow-hidden">
+          <li key={item.id} className="surface-card spotlight card-lift overflow-hidden">
             {isApproved ? (
               <img
                 src={item.image}

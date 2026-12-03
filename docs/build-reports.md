@@ -992,3 +992,26 @@ Changes: an "Interactive demo" link for both in `src/data/projects.ts`, and both
 | Typecheck, lint | `npm run typecheck`, `npm run lint` | exit 0, exit 0 |
 | Build + route pages | `npm run build`, `node scripts/route-pages.mjs` | `route pages: 12 + 404.html` |
 | Workplan untouched | `md5sum AI_ML_Portfolio_Cloudflare_Workplan.pdf` | `253d566663f1bc26d9cc501dd7c71f43` |
+
+### Addendum — 2026-12-03 — Visual redesign: red/gold/white palette, animations, theme toggle
+
+Owner's request: a more striking style and UI, after a web review of AI/ML engineer portfolios (dark-first themes with one vivid accent, purposeful motion, proof up front). Owner's choices: expressive motion, Framer Motion allowed (dependency approved: `motion` 12.43.0, Framer Motion's current package name), and, after seeing a dark navy/teal version, a red, gold and white palette with white as the default.
+
+What changed (no content, data, routes or professional entries changed; `src/data/` untouched):
+- **Tokens** (`src/index.css`): light default (white/ivory surfaces, red `#c8102e`, gold `#b8860b`/`#e0a526`); `[data-theme='dark']` overrides with warm near-black, red `#ff4d5e`, gold `#f2b833`, white text. Token names kept; added `accent-2`, `accent-3`, `accent-deep`, `on-accent`. New classes: `.text-gradient`, `.btn-primary`, `.btn-secondary`, `.spotlight`, `.card-lift`, `.glow-border`, `.hero-aurora`.
+- **Theme toggle** (`hooks/useTheme.ts`, Navbar): light/dark, saved in localStorage, applied before first paint by a small script in `index.html`; `theme-color` follows.
+- **Hero**: animated neural-network canvas (`NeuralField.tsx`, reacts to the pointer, pauses off screen, one still frame under reduced motion), drifting glows, gradient name, staggered entrance.
+- **Motion**: scroll reveals for every section (`Reveal.tsx`), staggered project cards, metric count-up with the exact final text and a screen-reader copy (`CountUp.tsx`), page fade on navigation, sliding active-nav indicator, frosted navbar on scroll, reading-progress bar (`ScrollProgress.tsx`), cursor-following glow and lift on cards (`useSpotlight.ts`).
+- Under `prefers-reduced-motion` everything shows at once with final numbers.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Typecheck, lint | `npm run typecheck`, `npm run lint` | exit 0, exit 0 |
+| Build + route pages | `npm run build`, `node scripts/route-pages.mjs` | CSS 44.86 kB (8.55 kB gzip), JS 522.92 kB (164.09 kB gzip; was 115.84 kB gzip, +48 kB is Framer Motion); `route pages: 12 + 404.html` |
+| Layout audit | headless Chrome, 9 routes × 1920/1440/1280/1024/768/390 px × both themes | no horizontal overflow, no card outside the viewport, no text left invisible after scrolling, no console errors |
+| Theme toggle | click, reload | persists; `theme-color` `#140a0a` dark / `#ffffff` light |
+| Reduced motion | `reducedMotion: 'reduce'` | all sections visible before scrolling; 87.33% shown at once |
+| Contrast (WCAG) | computed ratios | red text on white 5.88, white on red button 5.88, dark-theme accent 6.01; all ≥ 4.5 |
+| Workplan untouched | `md5sum AI_ML_Portfolio_Cloudflare_Workplan.pdf` | `253d566663f1bc26d9cc501dd7c71f43` |
+
+Not done: trimming Framer Motion with `LazyMotion` (about −20 kB gzip possible); `og-image.png` keeps the old design. `npm audit` reports 2 high findings in react-router (SSR-only DoS), present before this change.
