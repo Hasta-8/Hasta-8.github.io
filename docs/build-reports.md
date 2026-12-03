@@ -1029,3 +1029,5 @@ Not done: trimming Framer Motion with `LazyMotion` (about −20 kB gzip possible
 | Workplan untouched | `md5sum AI_ML_Portfolio_Cloudflare_Workplan.pdf` | `253d566663f1bc26d9cc501dd7c71f43` |
 
 Owner step: refresh LinkedIn's cached preview with the Post Inspector.
+
+Follow-up (same day): LinkedIn's Post Inspector re-scraped the page but kept showing the old card, because it caches images by URL. The image is now `public/og-image-2026-12.png` and both `og:image` and `twitter:image` in `index.html` point to it (checked in `dist/index.html` and `dist/projects/index.html` after `npm run build` + `node scripts/route-pages.mjs`; project pages keep their screenshots). Give the file a new name whenever the card changes.
