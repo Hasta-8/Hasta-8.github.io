@@ -943,3 +943,16 @@ of the repository.
 | Typecheck, lint | `npm run typecheck`, `npm run lint` | exit 0, exit 0 |
 | Build | `npm run build` | CSS 29.29 kB (6.11 kB gzip), JS 376.98 kB (115.82 kB gzip); `dist/resume.pdf` present |
 | Resume served | `curl` on the preview, port 4173 | 200, application/pdf, md5 matches the new file |
+
+## Follow-up: page links show the right page in previews (2026-12-03)
+
+Problem: adding `https://hasta-8.github.io/projects` to LinkedIn's Featured section produced a homepage card. `scripts/route-pages.mjs` copied `dist/index.html` to every route unchanged, so each route page declared the homepage as its `canonical` and `og:url`, and link previews followed that to `/`.
+
+Change (`scripts/route-pages.mjs` only; no app code, no dependency): each route page now gets its own `<title>`, `description`, `og:title`, `og:description`, `og:url` and `canonical`. Titles match the browser-tab titles in `ScrollToTop.tsx`; project pages take their title and summary from `src/data/projects.ts`. URLs end in `/` because GitHub Pages redirects `/projects` to `/projects/`. The script fails the build if a tag is missing or a project is not read. `index.html` and `404.html` are unchanged.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Typecheck, lint | `npm run typecheck`, `npm run lint` | exit 0, exit 0 |
+| Build + route pages | `npm run build`, `node scripts/route-pages.mjs` | JS 376.98 kB (115.82 kB gzip); `route pages: 12 + 404.html` |
+| Served pages | `curl` on the preview, port 4173 | `/projects/`, `/projects/glove/`, `/contact/` → 200, each with its own title and canonical; `/` keeps the homepage canonical |
+| Workplan untouched | `md5sum AI_ML_Portfolio_Cloudflare_Workplan.pdf` | `253d566663f1bc26d9cc501dd7c71f43` |
