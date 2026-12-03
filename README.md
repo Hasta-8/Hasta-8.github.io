@@ -3,7 +3,7 @@
 **Live site: https://hasta-8.github.io/**
 
 Personal portfolio of an Applied AI/ML Engineer (computer vision and retrieval):
-professional work, personal projects with measured results and live demos,
+professional work, personal projects with measured results and interactive demos,
 experience, skills and a downloadable resume.
 
 | Project | What it shows | Links |

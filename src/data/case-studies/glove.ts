@@ -1,7 +1,7 @@
 import type { ProjectCaseStudy } from '../../types'
 
 export const gloveCaseStudy: ProjectCaseStudy = {
-  context: 'Personal project. Code, the trained model, evaluation scripts and a live demo are public.',
+  context: 'Personal project. Code, the trained model, evaluation scripts and an interactive demo are public.',
   problem:
     'On a factory floor, a missing glove can be the difference between a normal shift and an injury, and nobody can watch every pair of hands all day. This project looks at factory camera images, finds each hand and marks it green for gloved or red for bare. It also asks the honest question behind any good-looking score: half of the usual test pictures turned out to be near-copies of the ones the model learned from, a bit like a student who has already seen the exam paper. So it is measured again on scenes it hasn’t seen, with a clear look at the kinds of mistakes it makes.',
   objectives: [

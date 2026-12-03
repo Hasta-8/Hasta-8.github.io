@@ -2,7 +2,7 @@ import type { ProjectCaseStudy } from '../../types'
 
 export const shelfScanCaseStudy: ProjectCaseStudy = {
   context:
-    'Personal project, developed independently of the professional engagements described elsewhere on this site. Code, evaluation scripts, results and a live demo are public.',
+    'Personal project, developed independently of the professional engagements described elsewhere on this site. Code, evaluation scripts, results and an interactive demo are public.',
   problem:
     'Picture a supermarket shelf: a hundred or more boxes, bottles and packets squeezed side by side. Shops want to know what is on it, what has run out and how much space each brand gets, and often someone still counts by hand. ShelfScan takes one photo of a shelf, draws a box around every product it can see, and groups the ones that look the same, so twelve cans of the same soup end up in one pile. It also measures how many products it finds and how good its groups are, and openly shows the shelves where it still gets confused.',
   objectives: [

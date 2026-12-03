@@ -15,7 +15,7 @@ const pages = {
   projects: {
     title: `Projects · ${SITE}`,
     description:
-      'Computer vision and retrieval projects with measured results, live demos and public code: ShelfScan, Production RAG, Image Similarity Search and more.',
+      'Computer vision and retrieval projects with measured results, interactive demos and public code: ShelfScan, Production RAG, Image Similarity Search and more.',
   },
   experience: {
     title: `Experience · ${SITE}`,

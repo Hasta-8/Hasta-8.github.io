@@ -968,3 +968,13 @@ The Glove demo was rebuilt with packing-line frames from its own dataset, and th
 | Typecheck, lint | `npm run typecheck`, `npm run lint` | exit 0, exit 0 |
 | Build + route pages | `npm run build`, `node scripts/route-pages.mjs` | JS 376.98 kB (115.81 kB gzip); `route pages: 12 + 404.html`; new link in the bundle, old one gone |
 | Workplan untouched | `md5sum AI_ML_Portfolio_Cloudflare_Workplan.pdf` | `253d566663f1bc26d9cc501dd7c71f43` |
+
+## Follow-up: "Live demo" renamed to "Interactive demo" (2026-12-03)
+
+The three demo pages (ShelfScan, Garment, Glove) on GitHub Pages show results computed ahead of time by each project's API; new images run only when the API runs locally. "Live demo" suggested the model runs on the visitor's input, so the wording is now "Interactive demo" / "interactive demo(s)" in the three project link labels (`src/data/projects.ts`), the three case-study context lines, the site description and og:description (`index.html`), the `/projects` route description (`scripts/route-pages.mjs`) and the README. Wording only.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Typecheck, lint | `npm run typecheck`, `npm run lint` | exit 0, exit 0 |
+| Build + route pages | `npm run build`, `node scripts/route-pages.mjs` | JS 377.02 kB (115.82 kB gzip); `route pages: 12 + 404.html`; no "live demo" left in `src/`, `index.html`, `scripts/`, README |
+| Workplan untouched | `md5sum AI_ML_Portfolio_Cloudflare_Workplan.pdf` | `253d566663f1bc26d9cc501dd7c71f43` |

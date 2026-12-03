@@ -1,7 +1,7 @@
 import type { ProjectCaseStudy } from '../../types'
 
 export const garmentCaseStudy: ProjectCaseStudy = {
-  context: 'Personal project. Code, evaluation scripts, results and a live demo are public.',
+  context: 'Personal project. Code, evaluation scripts, results and an interactive demo are public.',
   problem:
     'Every item in an online clothing shop needs a description: is it a shirt or a dress, what colour, striped or plain, long or short sleeves, men’s or women’s section? Usually a person types this in by hand, thousands of times over. This project lets an AI model look at the product photo and fill in those details itself in a fraction of a second, without first being trained on the shop’s catalogue. Each answer comes with a confidence score, so a person only needs to double-check the uncertain ones, and every kind of answer is measured for how often it is actually right.',
   objectives: [
