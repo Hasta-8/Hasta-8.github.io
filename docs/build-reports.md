@@ -1017,3 +1017,15 @@ What changed (no content, data, routes or professional entries changed; `src/dat
 Correction (same day): the first push (`4432759`) defaulted to the light theme; the owner had approved the dark red/gold one. Dark is now the default (`index.html` applies `light` only when saved). Re-checked after the change: typecheck and lint exit 0; build CSS 44.88 kB (8.55 kB gzip), JS 522.92 kB (164.09 kB gzip); headless audit at 1440 and 390 px, both themes, 9 routes: no overflow, no hidden text, no console errors (the `/nope/` route's 404 is intended), toggle and reduced motion pass.
 
 Not done: trimming Framer Motion with `LazyMotion` (about −20 kB gzip possible); `og-image.png` keeps the old design. `npm audit` reports 2 high findings in react-router (SSR-only DoS), present before this change.
+
+### Addendum — 2026-12-03 — Link-preview image in the new design
+
+`public/og-image.png` (the homepage/site link-preview card) redrawn in the dark red and gold theme: same 1200×630 size and wording, except "live demos" → "interactive demos". Source kept in `scripts/og-image.html` (rendered with headless Chrome at 1200×630). Project pages keep their own screenshots (`scripts/route-pages.mjs`).
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Image size | `file public/og-image.png` | PNG 1200 x 630, 254,131 bytes |
+| Tags unchanged | `grep og:image index.html` | width 1200, height 630, same URL |
+| Workplan untouched | `md5sum AI_ML_Portfolio_Cloudflare_Workplan.pdf` | `253d566663f1bc26d9cc501dd7c71f43` |
+
+Owner step: refresh LinkedIn's cached preview with the Post Inspector.

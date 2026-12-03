@@ -1,0 +1,78 @@
+<!doctype html>
+<!--
+  Source of public/og-image.png (the 1200×630 link-preview card), in the site's
+  dark red and gold theme. Render it with headless Chrome at 1200×630, e.g.
+  Playwright: page.setViewportSize({ width: 1200, height: 630 }); page.goto(file://…);
+  page.screenshot({ path: 'public/og-image.png' }).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#140a0a; --ink:#fff8f0; --muted:#dcc8bc; --subtle:#bda69a; --red:#ff4d5e; --deep:#c8102e; --gold:#f2b833; --gold2:#ffd56b; --line:#3b2220; }
+  * { margin:0; box-sizing:border-box; }
+  html, body { width:1200px; height:630px; }
+  body { position:relative; overflow:hidden; background:var(--bg); color:var(--ink); font-family:Inter, sans-serif; }
+  .grid { position:absolute; inset:0;
+    background-image: linear-gradient(to right, rgba(87,52,49,.35) 1px, transparent 1px), linear-gradient(to bottom, rgba(87,52,49,.35) 1px, transparent 1px);
+    background-size:72px 72px; -webkit-mask-image:linear-gradient(115deg, #000 10%, transparent 75%); }
+  .glow { position:absolute; border-radius:50%; filter:blur(70px); }
+  .g1 { left:-120px; top:-140px; width:620px; height:420px; background:rgba(200,16,46,.55); }
+  .g2 { right:-80px; top:120px; width:460px; height:380px; background:rgba(242,184,51,.28); }
+  .g3 { left:420px; bottom:-200px; width:520px; height:320px; background:rgba(255,77,94,.22); }
+  svg.net { position:absolute; right:0; top:0; }
+  .content { position:absolute; left:80px; top:72px; right:80px; }
+  .row { display:flex; align-items:center; gap:18px; }
+  .badge { width:64px; height:64px; border-radius:14px; display:grid; place-items:center; font:600 22px 'JetBrains Mono', monospace; color:#fff;
+    background:linear-gradient(135deg, var(--deep), #8a0a1f); box-shadow:0 0 0 2px rgba(255,213,107,.75), 0 10px 30px -8px rgba(200,16,46,.9); }
+  .eyebrow { display:flex; align-items:center; gap:12px; font:500 17px 'JetBrains Mono', monospace; letter-spacing:.2em; text-transform:uppercase; color:var(--red); }
+  .eyebrow::before { content:''; width:36px; height:2px; background:linear-gradient(to right, var(--red), transparent); }
+  h1 { margin-top:42px; font-weight:700; font-size:88px; letter-spacing:-0.03em; line-height:1;
+    background:linear-gradient(100deg, var(--gold2) 0%, var(--gold) 30%, var(--red) 75%, var(--red) 100%);
+    -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .role { margin-top:22px; font-size:32px; font-weight:500; color:var(--ink); }
+  .projects { margin-top:34px; padding-left:22px; border-left:3px solid; border-image:linear-gradient(var(--red), var(--gold)) 1; }
+  .projects p { font-size:24px; line-height:1.6; color:var(--muted); }
+  .projects p.proof { color:var(--ink); font-weight:500; }
+  .url { position:absolute; left:80px; bottom:52px; font:600 26px Inter, sans-serif; color:var(--gold); letter-spacing:.01em; }
+  .bar { position:absolute; left:0; right:0; bottom:0; height:6px; background:linear-gradient(to right, var(--deep), var(--red), var(--gold)); }
+</style>
+</head>
+<body>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div>
+  <div class="grid"></div>
+  <svg class="net" width="520" height="630" viewBox="0 0 520 630" aria-hidden="true">
+    <g stroke="#f2b833" stroke-opacity=".28" stroke-width="1.2">
+      <line x1="120" y1="90" x2="260" y2="150"/><line x1="260" y1="150" x2="400" y2="80"/><line x1="260" y1="150" x2="330" y2="280"/>
+      <line x1="330" y1="280" x2="470" y2="240"/><line x1="400" y1="80" x2="470" y2="240"/><line x1="330" y1="280" x2="250" y2="400"/>
+      <line x1="250" y1="400" x2="410" y2="450"/><line x1="470" y1="240" x2="410" y2="450"/><line x1="410" y1="450" x2="350" y2="560"/>
+    </g>
+    <g stroke="#ff4d5e" stroke-opacity=".45" stroke-width="1.4">
+      <line x1="330" y1="280" x2="410" y2="450"/><line x1="260" y1="150" x2="470" y2="240"/>
+    </g>
+    <g fill="#f2b833" fill-opacity=".85">
+      <circle cx="120" cy="90" r="3.5"/><circle cx="400" cy="80" r="3.5"/><circle cx="250" cy="400" r="3.5"/><circle cx="350" cy="560" r="3.5"/>
+    </g>
+    <g fill="#ff4d5e">
+      <circle cx="260" cy="150" r="5"/><circle cx="330" cy="280" r="6"/><circle cx="470" cy="240" r="5"/><circle cx="410" cy="450" r="5"/>
+    </g>
+  </svg>
+
+  <div class="content">
+    <div class="row">
+      <div class="badge">DC</div>
+      <div class="eyebrow">Applied AI/ML Engineering</div>
+    </div>
+    <h1>Debadri Chatterjee</h1>
+    <p class="role">Applied AI/ML Engineer · Computer vision · Retrieval (RAG)</p>
+    <div class="projects">
+      <p>Production RAG · ShelfScan · CervicalAI · Robotic microscopy</p>
+      <p>Image similarity search · Garment attributes · Glove detection</p>
+      <p class="proof">Measured results, interactive demos and public code</p>
+    </div>
+  </div>
+  <div class="url">hasta-8.github.io</div>
+  <div class="bar"></div>
+</body>
+</html>
