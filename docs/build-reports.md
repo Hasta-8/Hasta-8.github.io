@@ -978,3 +978,17 @@ The three demo pages (ShelfScan, Garment, Glove) on GitHub Pages show results co
 | Typecheck, lint | `npm run typecheck`, `npm run lint` | exit 0, exit 0 |
 | Build + route pages | `npm run build`, `node scripts/route-pages.mjs` | JS 377.02 kB (115.82 kB gzip); `route pages: 12 + 404.html`; no "live demo" left in `src/`, `index.html`, `scripts/`, README |
 | Workplan untouched | `md5sum AI_ML_Portfolio_Cloudflare_Workplan.pdf` | `253d566663f1bc26d9cc501dd7c71f43` |
+
+## Follow-up: interactive demos for Production RAG and Image Similarity Search (2026-12-03)
+
+Both projects now have a hosted demo on GitHub Pages, so all five personal projects link one, labelled "Interactive demo":
+- Production RAG, `https://hasta-8.github.io/production-rag/`: the project's own UI built with `VITE_STATIC=1`, playing the recorded runs of the six preset questions (labelled RECORDED DEMO / REPLAY) with the trace, compare view and the cited PDF pages (open-licensed papers only).
+- Image Similarity Search, `https://hasta-8.github.io/Image_Similarity_Search/`: pick any of 110 photos (10 not in the index) and see its top 5 with cosine scores, precomputed with the project's search code and matching its API.
+
+Changes: an "Interactive demo" link for both in `src/data/projects.ts`, and both case-study context lines mention it. Links added after both sites answered 200.
+
+| Check | Command | Result |
+| --- | --- | --- |
+| Typecheck, lint | `npm run typecheck`, `npm run lint` | exit 0, exit 0 |
+| Build + route pages | `npm run build`, `node scripts/route-pages.mjs` | `route pages: 12 + 404.html` |
+| Workplan untouched | `md5sum AI_ML_Portfolio_Cloudflare_Workplan.pdf` | `253d566663f1bc26d9cc501dd7c71f43` |

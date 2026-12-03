@@ -2,7 +2,7 @@ import type { ProjectCaseStudy } from '../../types'
 
 export const productionRagCaseStudy: ProjectCaseStudy = {
   context:
-    'Personal project. Code, evaluation sets, results and a walkthrough video are public. Everything runs locally on a laptop CPU: no paid APIs, and no data leaves the machine.',
+    'Personal project. Code, evaluation sets, results, an interactive demo of recorded runs and a walkthrough video are public. Everything runs locally on a laptop CPU: no paid APIs, and no data leaves the machine.',
   problem:
     'Ask a chatbot about a research paper and it will usually sound sure of itself, even when it is making things up, quoting the wrong paper, or mixing up two AI models with similar names. That’s fine for small talk and a real problem when someone has to rely on the answer. This project is a research assistant for 28 freely shareable AI papers that behaves more like a careful librarian: every sentence it writes points to the page it came from, so you can check it in one click, and when the papers don’t hold the answer it says so instead of guessing. It runs entirely on an ordinary laptop, and it was tested with trick questions written to catch it out.',
   objectives: [

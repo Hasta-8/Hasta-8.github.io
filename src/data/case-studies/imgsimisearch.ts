@@ -1,7 +1,7 @@
 import type { ProjectCaseStudy } from '../../types'
 
 export const imgSimiSearchCaseStudy: ProjectCaseStudy = {
-  context: 'Personal project. Code, tests and benchmark tooling are public.',
+  context: 'Personal project. Code, tests, benchmark tooling and an interactive demo are public.',
   problem:
     'Ever wanted to find photos like one you already have, without knowing what to type into a search box? Image Similarity Search lets you upload a picture, say a zebra, and get back the most similar photos from a collection, ranked by how close they are. It compares what is actually in the images, not file names or tags. Behind the scenes, the photo collection is handled like a proper software release: each version is saved, checked before it goes live and tested on a public benchmark, so the search keeps giving the right answers as the collection changes.',
   objectives: [

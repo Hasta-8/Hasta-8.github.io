@@ -32,6 +32,7 @@ export const projects: Project[] = [
     ],
     links: [
       { label: 'GitHub repository', href: 'https://github.com/Hasta-8/production-rag' },
+      { label: 'Interactive demo', href: 'https://hasta-8.github.io/production-rag/' },
       { label: 'Walkthrough video (4 min)', href: 'https://youtu.be/EQdFXa5EfL4' },
     ],
     caseStudy: caseStudies['production-rag'],
@@ -119,6 +120,7 @@ export const projects: Project[] = [
     ],
     links: [
       { label: 'GitHub repository', href: 'https://github.com/Hasta-8/Image_Similarity_Search' },
+      { label: 'Interactive demo', href: 'https://hasta-8.github.io/Image_Similarity_Search/' },
       { label: 'Walkthrough video (2 min)', href: 'https://youtu.be/lahenfW94s4' },
     ],
     caseStudy: caseStudies.imgsimisearch,
